@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perbedaan <b> dan <strong></title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Perbedaan <code>&lt;b&gt;</code> dan <code>&lt;strong&gt;</code></h1>
+
+    <p>
+      Berikut adalah contoh penggunaan <b>&lt;b&gt;</b> dan
+      <strong>&lt;strong&gt;</strong>:
+    </p>
+
+    <ul>
+      <li>
+        <b>Teks ini menggunakan &lt;b&gt;.</b> Ini hanya teks tebal tanpa makna
+        khusus.
+      </li>
+      <li>
+        <strong>Teks ini menggunakan &lt;strong&gt;.</strong> Ini adalah teks
+        penting yang perlu diperhatikan.
+      </li>
+    </ul>
+
+    <button onclick="bacaTeks()">Dengarkan Penjelasan</button>
+
+    <script>
+      // Fungsi untuk membacakan teks dengan Web Speech API
+      function bacaTeks() {
+        // Cek dukungan browser
+        if ("speechSynthesis" in window) {
+          const teks1 =
+            "Teks ini menggunakan tag b. Ini hanya teks tebal tanpa makna khusus.";
+          const teks2 = "Teks ini menggunakan tag strong.";
+          const teks22 = "Ini adalah teks penting yang perlu diperhatikan.";
+
+          // Membuat objek SpeechSynthesisUtterance
+          const ucapkan1 = new SpeechSynthesisUtterance(teks1);
+          const ucapkan2 = new SpeechSynthesisUtterance(teks2);
+          const ucapkan22 = new SpeechSynthesisUtterance(teks22);
+
+          // Pengaturan suara
+
+          ucapkan1.lang = "id-ID"; // Bahasa Indonesia
+          ucapkan1.rate = 1; // Kecepatan normal
+          ucapkan1.pitch = 1; // Nada normal
+
+          ucapkan2.lang = "id-ID"; // Bahasa Indonesia
+          ucapkan2.rate = 0.7; // Kecepatan lebih lambat untuk penekanan
+          ucapkan2.pitch = 1.4; // Nada lebih tinggi untuk penekanan
+
+          ucapkan22.lang = "id-ID"; // Bahasa Indonesia
+          ucapkan22.rate = 1; // Kecepatan normal
+          ucapkan22.pitch = 1; // Nada normal
+
+          // Mulai membacakan teks
+          window.speechSynthesis.speak(ucapkan1);
+          window.speechSynthesis.speak(ucapkan2);
+          window.speechSynthesis.speak(ucapkan22);
+        } else {
+          alert("Browser Anda tidak mendukung fitur text-to-speech.");
+        }
+      }
+    </script>
+  </body>
+</html>

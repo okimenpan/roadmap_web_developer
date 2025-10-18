@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pembelajaran Video</title>
+    <script>
+      var player;
+      console.log("ayo mulai");
+      function onYouTubeIframeAPIReady() {
+        console.log("Start");
+        player = new YT.Player("videoPlayer", {
+          events: {
+            onStateChange: onPlayerStateChange,
+          },
+        });
+      }
+
+      function onPlayerStateChange(event) {
+        console.log("Player state changed:", event.data);
+        if (event.data == YT.PlayerState.ENDED) {
+          markVideoAsWatched();
+        }
+      }
+
+      function markVideoAsWatched() {
+        console.log("Function called!");
+        alert("hai");
+        // fetch("/video/watched", {
+        //   method: "POST",
+        //   headers: {
+        //     "Content-Type": "application/json",
+        //     "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')
+        //       .content,
+        //   },
+        //   body: JSON.stringify({ video_id: "XYZ123" }), // Ganti dengan ID video dinamis
+        // })
+        //   .then((response) => response.json())
+        //   .then((data) => {
+        //     alert(data.message);
+        //   });
+      }
+    </script>
+  </head>
+  <body>
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <h1>Judul Video</h1>
+    <div id="videoContainer">
+      <a href="">Lorem ipsum dolor sit.</a>
+      <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/kvOprRwFbrI?si=6huQyAN-VQr1BCO_"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+  </body>
+</html>

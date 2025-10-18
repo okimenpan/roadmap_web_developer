@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        border: 1px solid black;
+        background-color: antiquewhite;
+        height: 350px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .item {
+        border: 1px solid red;
+        background-color: aquamarine;
+      }
+
+      .satu {
+        /* flex-basis: 500px;
+        flex-shrink: 1;
+        flex-grow: 1; */
+
+        flex: 1 1 300px;
+      }
+      .dua {
+        flex-basis: 300px;
+        flex-shrink: 0;
+        flex-grow: 1;
+      }
+
+      .tiga {
+        flex-basis: 300px;
+        flex-grow: 4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="item satu">1</div>
+      <div class="item dua">2</div>
+      <div class="item tiga">3</div>
+    </div>
+  </body>
+</html>

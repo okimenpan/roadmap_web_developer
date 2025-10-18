@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div {
+        padding: 10px;
+      }
+      div#menu {
+        text-align: center;
+      }
+      a {
+        border: solid purple 4px;
+        border-radius: 12px 12px 0 0;
+        padding: 5px 10px 7px 8px;
+        margin-left: 4px;
+        margin-right: 1px;
+        background-color: purple;
+        color: white;
+        text-decoration: none;
+        font-family: sans-serif;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      a:link,
+      a:visited {
+        color: white;
+      }
+
+      a:hover {
+        color: black;
+        background-color: #ff66cc;
+      }
+
+      a:active {
+        color: aqua;
+        background-color: red;
+      }
+
+      #main-content {
+        border: solid 4px purple;
+        margin: 0 auto 15px auto;
+        border-radius: 12px 12px 0 0;
+        text-align: center;
+        width: 900px;
+      }
+
+      .color-box {
+        margin: 0 auto 20px;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: left;
+        color: white;
+        width: 800px;
+      }
+
+      table {
+        width: 900px;
+        margin: 0 auto 50px;
+        border-collapse: collapse;
+        font-family: sans-serif;
+        font-size: 14px;
+        text-align: center;
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        border: 2px solid purple;
+        padding: 10px 12px;
+      }
+
+      th {
+        background-color: purple;
+        color: white;
+        font-weight: bold;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      tr:nth-child(odd) {
+        background-color: #fff0f5;
+      }
+
+      tr:hover {
+        background-color: #ffccff;
+        color: black;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      p {
+        margin: 25px;
+      }
+
+      /* ===== PSEUDO ELEMENT SECTION ===== */
+      .pseudo-example {
+        width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 2px dashed purple;
+        font-family: sans-serif;
+        line-height: 1.6;
+      }
+
+      .pseudo-example::first-line {
+        font-weight: bold;
+        color: darkblue;
+      }
+
+      .pseudo-example::first-letter {
+        font-size: 200%;
+        color: red;
+      }
+
+      .pseudo-example::after {
+        content: " ← Ini ditambahkan dengan ::after";
+        color: green;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <a> Color Overview </a>
+      <a href="#"> Color Name </a>
+      <a href="#"> RGB </a>
+      <a href="#"> RGBA </a>
+      <a href="#"> HEX </a>
+      <a href="#"> HSL </a>
+      <a href="#"> HSLA </a>
+      <a href="#"> Gradient Color </a>
+    </div>
+
+    <div id="main-content">
+      <h1>Warna dalam CSS</h1>
+      <p>
+        Warna dapat diberikan kedalam elemen dengan beberapa cara, diantaranya
+        menggunakan nama warnanya, RGB, RGBA, HEX, HSL, HSLA
+      </p>
+      <div style="background-color: teal" class="color-box">
+        Name color = teal
+      </div>
+      <div style="background-color: #e91e63" class="color-box">
+        Hex Color = #e91e63
+      </div>
+      <div style="background-color: rgb(255, 140, 0)" class="color-box">
+        RGB Color = rgb(255, 140, 0)
+      </div>
+      <div style="background-color: rgba(255, 140, 0, 0.6)" class="color-box">
+        RGBA color = rgba(255, 140, 0, 0.6)
+      </div>
+      <div style="background-color: hsl(200, 100%, 50%)" class="color-box">
+        HSL Color = hsl(200, 100%, 50%)
+      </div>
+      <div
+        style="background-color: hsla(200, 100%, 50%, 0.6)"
+        class="color-box"
+      >
+        hsla(200, 100%, 50%, 0.6)
+      </div>
+      <div
+        style="background-color: hsla(200, 100%, 50%, 0.6)"
+        class="color-box"
+      >
+        gradient Color:
+      </div>
+    </div>
+
+    <h2>Perbandingan Singkat Format Warna</h2>
+    <table>
+      <tr>
+        <th>Format</th>
+        <th>Contoh</th>
+        <th>Tranparant</th>
+        <th>Intuituf</th>
+        <th>Jumlah Warna</th>
+      </tr>
+      <tr>
+        <td>Color Name</td>
+        <td>red</td>
+        <td>X</td>
+        <td>iya</td>
+        <td>Terbatas</td>
+      </tr>
+      <tr>
+        <td>HEX</td>
+        <td>#ff0000</td>
+        <td>X</td>
+        <td>x</td>
+        <td>~16 juta</td>
+      </tr>
+      <tr>
+        <td>RGB / RGBA</td>
+        <td>rgb(255,0,0) / rgba(255,0,0,0.5)</td>
+        <td>Bisa</td>
+        <td>x</td>
+        <td>~16 juta</td>
+      </tr>
+      <tr>
+        <td>HSL/HSLA</td>
+        <td>hsl(0, 100%, 50%)</td>
+        <td>BISA</td>
+        <td>iya</td>
+        <td>~16 juta</td>
+      </tr>
+    </table>
+
+    <!-- ======= Penjelasan Pseudo Element ======= -->
+    <h2>Apa itu Pseudo Element?</h2>
+    <p>
+      <strong>Pseudo element</strong> adalah fitur CSS yang digunakan untuk
+      menambahkan gaya pada bagian tertentu dari elemen, seperti baris pertama,
+      huruf pertama, atau menambahkan konten sebelum/akhir elemen tanpa harus
+      mengubah HTML.
+    </p>
+
+    <div class="pseudo-example">
+      Ini adalah paragraf contoh untuk mendemonstrasikan pseudo element seperti
+      <code>::first-line</code>, <code>::first-letter</code>, dan
+      <code>::after</code>. Lihat efek visual yang ditambahkan oleh CSS!
+    </div>
+  </body>
+</html>

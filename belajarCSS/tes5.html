@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container-utama {
+        border: 4px solid black;
+        margin: 20px auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        width: 650px;
+        column-gap: 10px;
+      }
+      .header {
+        background-color: red;
+        grid-column: 1/-1;
+        text-align: center;
+        color: white;
+        font-size: 20px;
+        font-weight: bolder;
+        padding: 10px;
+      }
+      .container-gambar {
+        background-color: blue;
+      }
+
+      .main-product {
+        padding: 10px;
+      }
+
+      .container-subbagian {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .intro {
+        grid-column: 1/-1;
+        margin-top: 12px;
+      }
+
+      .info-lebih-lanjut {
+        grid-column: 1/-1;
+      }
+
+      .container-warna {
+        display: flex;
+        grid-column: 1/-1;
+        gap: 4px;
+        justify-content: flex-end;
+        margin: 12px 0;
+      }
+
+      .warna {
+        width: 20px;
+        height: 20px;
+        pad
+      }
+
+      .warna-1 {
+        background-color: #bcf8ec;
+      }
+
+      .warna-2 {
+        background-color: #aed9e0;
+      }
+
+      .warna-3 {
+        background-color: #9fa0c3;
+      }
+
+      .warna-4 {
+        background-color: #8b687f;
+      }
+
+      .warna-5 {
+        background-color: #7b435b;
+      }
+
+      .list-items {
+        padding: 10px;
+      }
+      .footer {
+        background-color: black;
+        grid-column: 1/-1;
+        text-align: center;
+        color: white;
+        font-weight: bolder;
+        font-size: 20px;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-utama">
+      <div class="header">Kursus Full-Stack Web Developer</div>
+      <div class="container-gambar">
+        <img src="banner2.png" alt="banner" width="100%" height="100%" />
+      </div>
+      <div class="main-product">
+        <div class="container-subbagian">
+          <div class="harga">Rp. 10.000</div>
+          <div class="ongkir">Gratis Ongkir</div>
+          <div class="intro">
+            Anda ingin menjadi full stack web developer yang bergaji tinggi?
+            Kami siap memandu Anda langkah demi langkah menjadi full stack web
+            developer yang handal.
+          </div>
+          <div class="container-warna">
+            <div class="warna warna-1">1</div>
+            <div class="warna warna-2">2</div>
+            <div class="warna warna-3">3</div>
+            <div class="warna warna-4">4</div>
+            <div class="warna warna-5">5</div>
+          </div>
+          <div class="info-lebih-lanjut">
+            <a href="#">Klik di sini untuk info lebih lanjut</a>
+          </div>
+        </div>
+      </div>
+      <div class="list-items">
+        <strong class="product-detail-title"
+          >Apa yang Akan Anda Pelajari</strong
+        >
+        <ol>
+          <li>HTML Dasar</li>
+          <li>CSS Dasar</li>
+          <li>CSS Responsive</li>
+          <li>Java Script</li>
+          <li>PHP Dasar</li>
+          <li>PHP Advance</li>
+          <li>Database</li>
+          <li>dan masih banyak lagi</li>
+        </ol>
+      </div>
+      <div class="footer">Beli</div>
+    </div>
+  </body>
+</html>

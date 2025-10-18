@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Demo CSS Position</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        background: orange;
+        padding: 10px;
+        font-weight: bold;
+        text-align: center;
+        z-index: 10;
+      }
+
+      .stic {
+        position: sticky;
+        top: 46px;
+        z-index: 20;
+        background: rgb(99, 99, 197);
+        color: #f9f9f9;
+      }
+
+      .container {
+        position: relative;
+        padding: 20px;
+        border: 2px solid #999;
+        margin: 40px;
+        
+        background-color: #f9f9f9;
+      }
+
+      .box {
+        width: 200px;
+        padding: 10px;
+        color: rgb(223, 191, 191);
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .static-box {
+        position: static;
+        background-color: gray;
+      }
+
+      .relative-box {
+        border: 1px solid #333;
+        position: relative;
+        top: 20px;
+        left: 20px;
+        background-color: royalblue;
+      }
+
+      .absolute-box {
+        position: absolute;
+        top: 50px;
+        right: 20px;
+        background-color: crimson;
+      }
+
+      .fixed-box {
+        position: fixed;
+        bottom: 20px;
+        right: 120px;
+        background-color: green;
+        padding: 15px;
+        z-index: 1000;
+        border-radius: 8px;
+      }
+
+      .spacer {
+        height: 200px;
+        padding: 20px;
+      }
+
+      footer {
+        padding: 20px;
+        background: #ddd;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>🔒 Sticky Header (position: sticky)</header>
+
+    <div class="spacer">
+      <p>
+        Scroll ke bawah untuk melihat perbedaan `fixed`, `sticky`, dan lainnya.
+      </p>
+    </div>
+
+    <div class="container">
+      <h2>📦 Kotak-kotak di dalam container</h2>
+
+      <div class="box static-box">Static (Default)</div>
+      <div class="box relative-box">Relative (Geser 20px)</div>
+      <div class="box absolute-box">Absolute (Pojok atas kanan)</div>
+    </div>
+
+    <div class="box fixed-box">Fixed (Sudut bawah layar)</div>
+    <table border="1">
+      <thead>
+        <tr class="stic">
+          <td>judul 1</td>
+          <td>judul 2</td>
+          <td>judul 3</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="spacer">
+      <p>Scroll terus... lihat bagaimana fixed tetap menempel di layar.</p>
+    </div>
+
+    <footer>Footer Website</footer>
+  </body>
+</html>

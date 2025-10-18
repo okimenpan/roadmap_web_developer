@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #main-content {
+        width: 500px;
+        background-color: lightblue;
+      }
+
+      #kotak1 {
+        display: inline-block;
+        width: 250px;
+        background-color: lightpink;
+      }
+
+      #kotak2 {
+        box-sizing: border-box;
+        display: inline-block;
+        width: 300px;
+        background-color: lightskyblue;
+        border:1px solid black;
+      }
+
+      #nowrap {
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      #pre {
+        white-space: pre;
+        overflow: scroll;
+      }
+
+      #pre-wrap {
+        white-space: pre-wrap;
+      }
+
+      #pre-line {
+        white-space: pre-line;
+      }
+
+      #kotak-kotak{
+        white-space: nowrap;
+        overflow: auto;
+      }
+      /* total width = 250px + border-kiri 1px dan border kanan 1 px = 252*/
+    </style>
+  </head>
+  <body>
+    <div id="main-content">
+      <div id="normal">ini main content      Lorem ipsum 
+        
+        dolor sit amet consectetur adipisicing elit. Animi quidem praesentium dicta at illum laboriosam necessitatibus debitis rerum consequuntur a?</div>
+      <div id="nowrap">ini nowrap      Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi quidem praesentium dicta at illum laboriosam necessitatibus debitis rerum consequuntur a?</div>
+      <br>
+      <div id="pre">ini pre      Lorem ipsum dolor sit amet 
+        consectetur adipisicing elit. 
+        Animi quidem praesentium dicta at illum laboriosam necessitatibus debitis rerum consequuntur a?</div>
+        <br>
+        <div id="pre-wrap">ini pre-wrap      Lorem 
+          ipsum dolor sit amet 
+          consectetur adipisicing elit. 
+          Animi quidem praesentium dicta at illum laboriosam necessitatibus debitis rerum consequuntur a?</div>
+          <br>
+          <div id="pre-line">ini pre-line      Lorem 
+            ipsum dolor sit amet 
+            consectetur adipisicing elit. 
+            Animi quidem praesentium dicta at illum laboriosam necessitatibus debitis rerum consequuntur a?</div>
+        <br>
+        <div id="kotak-kotak">
+          <div id="kotak1">kotak 1</div><div id="kotak2">kotak2</div>
+        </div>
+        <br>
+    </div>
+    
+  </body>
+</html>

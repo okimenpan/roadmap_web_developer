@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #main-content {
+        width: 500px;
+        background-color: lightblue;
+      }
+
+      #kotak1 {
+        display: inline-block;
+        width: 250px;
+        background-color: lightpink;
+      }
+
+      #kotak2 {
+        box-sizing: border-box;
+        display: inline-block;
+        width: 250px;
+        background-color: lightskyblue;
+        border:1px solid black;
+      }
+
+      /* total width = 250px + border-kiri 1px dan border kanan 1 px = 252*/
+    </style>
+  </head>
+  <body>
+    <div id="main-content">ini main content
+        <br>
+        <div id="kotak1">kotak 1</div><div id="kotak2">kotak2</div>
+    </div>
+    
+  </body>
+</html>

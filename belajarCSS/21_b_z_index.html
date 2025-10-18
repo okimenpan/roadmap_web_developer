@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo Stacking Context (z-index)</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --ink: #e2e8f0;
+        --muted: #94a3b8;
+        --red: #fb7185;
+        --yellow: #facc15;
+        --blue: #60a5fa;
+        --green: #34d399;
+        --purple: #a78bfa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          "Helvetica Neue",
+          Arial;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.45;
+        padding: 24px;
+      }
+      h1,
+      h2 {
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 8px 0 16px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        gap: 24px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .stage {
+        position: relative;
+        height: 260px;
+        border: 1px dashed rgba(148, 163, 184, 0.4);
+        background: rgba(255, 255, 255, 0.02);
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      .label {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+      }
+      /* Util */
+      .box {
+        position: absolute;
+        width: 160px;
+        height: 110px;
+        display: grid;
+        place-items: center;
+        font:
+          600 16px/1 ui-sans-serif,
+          system-ui;
+        color: #0b1220;
+        border: 2px solid rgba(0, 0, 0, 0.25);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      }
+      .hint {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* =========================
+     DEMO 1: z-index pada parent
+     ========================= */
+      /* Parent A di bawah Parent B karena z-index lebih kecil */
+      .parentA {
+        position: relative;
+        z-index: 1; /* membuat stacking context */
+        left: 20px;
+        top: 30px;
+        width: 220px;
+        height: 170px;
+        border-radius: 12px;
+        background: rgba(251, 113, 133, 0.35);
+        border: 2px solid rgba(251, 113, 133, 0.6);
+      }
+      .parentB {
+        position: relative;
+        z-index: 2; /* di atas A */
+        left: 140px;
+        top: -40px;
+        width: 220px;
+        height: 170px;
+        border-radius: 12px;
+        background: rgba(250, 204, 21, 0.45);
+        border: 2px solid rgba(250, 204, 21, 0.7);
+      }
+      /* Child A punya z-index sangat besar, tapi TETAP di bawah Parent B
+     karena ia terkurung di stacking context milik Parent A. */
+      .childA {
+        position: absolute;
+        inset: 30px auto auto 30px;
+        width: 160px;
+        height: 110px;
+        background: var(--red);
+        z-index: 999;
+      }
+      .childB {
+        position: absolute;
+        inset: 20px 20px auto auto;
+        width: 160px;
+        height: 110px;
+        background: var(--yellow);
+        z-index: 1;
+      }
+
+      /* =========================
+     DEMO 2: transform membuat stacking context
+     ========================= */
+      .base {
+        position: relative;
+        left: 10px;
+        top: 10px;
+        width: 400px;
+        height: 220px;
+        background: rgba(96, 165, 250, 0.18);
+        border: 2px solid rgba(96, 165, 250, 0.5);
+        border-radius: 12px;
+      }
+      .sibling {
+        /* Elemen saudara di atas base */
+        position: absolute;
+        right: 20px;
+        top: 40px;
+        width: 180px;
+        height: 120px;
+        background: var(--green);
+        z-index: 10;
+      }
+      .transformContext {
+        position: absolute;
+        left: 30px;
+        top: 40px;
+        width: 220px;
+        height: 150px;
+        background: rgba(167, 139, 250, 0.35);
+        border: 2px solid rgba(167, 139, 250, 0.7);
+        border-radius: 10px;
+        transform: translateZ(0); /* ❗ membuat stacking context baru */
+      }
+      .insideTransformHigh {
+        position: absolute;
+        left: 20px;
+        top: 20px;
+        width: 180px;
+        height: 110px;
+        background: var(--purple);
+        z-index: 9999; /* tetap tidak bisa menimpa .sibling */
+      }
+
+      /* =========================
+     DEMO 3: opacity < 1 membuat stacking context
+     ========================= */
+      .opacityContext {
+        position: relative;
+        width: 400px;
+        height: 220px;
+        margin-top: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 2px dashed rgba(148, 163, 184, 0.35);
+        border-radius: 12px;
+      }
+      .opacityParent {
+        position: absolute;
+        left: 30px;
+        top: 30px;
+        width: 220px;
+        height: 150px;
+        background: rgba(96, 165, 250, 1);
+        opacity: 0.8; /* ❗ membuat stacking context */
+      }
+      .opacityChild {
+        position: absolute;
+        left: 20px;
+        top: 20px;
+        width: 180px;
+        height: 110px;
+        background: #1ea0ff;
+        z-index: 999;
+      }
+      .opacitySibling {
+        position: absolute;
+        right: 20px;
+        top: 50px;
+        width: 190px;
+        height: 120px;
+        background: var(--yellow);
+        z-index: 5;
+      }
+
+      /* badge di setiap box */
+      .box::after,
+      .parentA::after,
+      .parentB::after,
+      .base::after,
+      .transformContext::after,
+      .opacityParent::after {
+        position: absolute;
+        top: 6px;
+        left: 8px;
+        font:
+          700 12px/1 ui-sans-serif,
+          system-ui;
+        color: #0b1220;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 3px 6px;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        content: attr(data-name);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Contoh Stacking Context (z-index)</h1>
+    <p>
+      Perhatikan tiap bagian dan coba Inspect di DevTools → <em>Layers</em> atau
+      tab <em>Computed</em> untuk melihat nilai <code>z-index</code> efektifnya.
+    </p>
+
+    <div class="grid">
+      <!-- DEMO 1 -->
+      <section class="card">
+        <h2>Demo 1 — Parent dengan z-index lebih kecil “mengurung” anaknya</h2>
+        <p class="hint">
+          <strong>Parent A</strong> memiliki <code>z-index: 1</code> dan
+          <strong>Parent B</strong> <code>z-index: 2</code>. Anak di dalam A
+          punya <code>z-index: 999</code> namun tetap berada di bawah B karena
+          terikat pada stacking context A.
+        </p>
+        <div class="stage" aria-label="Stage 1">
+          <span class="label">Stage 1</span>
+          <div class="parentA" data-name="Parent A (z:1)">
+            <div class="box childA" data-name="Child A (z:999)">Child A</div>
+          </div>
+          <div class="parentB" data-name="Parent B (z:2)">
+            <div class="box childB" data-name="Child B (z:1)">Child B</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMO 2 -->
+      <section class="card">
+        <h2>Demo 2 — <code>transform</code> membuat stacking context baru</h2>
+        <p class="hint">
+          Kotak ungu adalah <em>container</em> dengan
+          <code>transform: translateZ(0)</code> (membuat stacking context).
+          Anaknya ber-<code>z-index: 9999</code> tetap tidak bisa menimpa kotak
+          hijau di luar, karena hijau berada pada konteks yang lebih tinggi
+          dengan <code>z-index: 10</code>.
+        </p>
+        <div class="stage" aria-label="Stage 2">
+          <span class="label">Stage 2</span>
+          <div class="base" data-name="Base (relatif)">
+            <div class="transformContext" data-name="Container + transform">
+              <div class="box insideTransformHigh" data-name="Anak (z:9999)">
+                Dalam Transform
+              </div>
+            </div>
+            <div class="box sibling" data-name="Saudara (z:10)">
+              Saudara (di atas)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMO 3 -->
+      <section class="card">
+        <h2>
+          Demo 3 — <code>opacity &lt; 1</code> juga membuat stacking context
+        </h2>
+        <p class="hint">
+          <code>opacity: .8</code> pada parent membuat konteks baru. Anak biru
+          (z:999) tetap berada “di bawah” kotak kuning (z:5) di luar parent bila
+          parent-nya sendiri berada di tumpukan yang lebih rendah.
+        </p>
+        <div class="stage opacityContext" aria-label="Stage 3">
+          <span class="label">Stage 3</span>
+          <div class="opacityParent" data-name="Parent (opacity:.8)">
+            <div class="box opacityChild" data-name="Child (z:999)">
+              Anak di Opacity
+            </div>
+          </div>
+          <div class="box opacitySibling" data-name="Saudara (z:5)">
+            Saudara (z:5)
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="hint">
+      💡 Coba ubah nilai <code>z-index</code> lewat DevTools (tab
+      <em>Styles</em>) dan buka <em>More tools → Layers</em> untuk melihat
+      struktur 3D-nya. Perhatikan bahwa anak dengan angka besar tidak akan bisa
+      melampaui konteks induknya.
+    </p>
+  </body>
+</html>

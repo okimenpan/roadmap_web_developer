@@ -1,0 +1,213 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Proyek Pertama</title>
+    <style>
+      body {
+        font-family: "Courier New", Courier, monospace;
+        margin: 30px;
+        padding: 15px;
+        background-color: #f0ffff;
+      }
+
+      h1 {
+        color: cadetblue;
+        text-align: center;
+      }
+
+      h2 {
+        color: gray;
+      }
+
+      table {
+        width: 100%;
+        border: 5px;
+        border-style: solid;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="judul Utama">Selamat Datang di Halaman HTML Lengkap</h1>
+      <p>Berikut disajikan contoh-contoh elemen HTML di halaman ini</p>
+    </header>
+    <nav>
+      <h2>Daftar Isi</h2>
+      <a href="#Subjudul1">Teks Heading</a> <br />
+      <a href="#gambardanmedia">Gambar dan Media</a> <br />
+      <a href="#gambar1" target="_blank">Gambar</a><br />
+      <a href="#audio1">Audio</a><br />
+      <a href="#video1">Video</a><br />
+      <a href="#tabel1">Tabel</a><br />
+      <a href="#formulir1">Formulir</a><br />
+      <a href="#iframe1">Iframe</a><br />
+      <a
+        href="https://id.wikipedia.org/wiki/Sistem_Pemerintahan_Berbasis_Elektronik#Referensi"
+        target="_blank"
+        title="jika klik ini maka anda akan diarahkan ke halaman wikipedia di tab baru"
+        >Menuju Wikipedia SPBE</a
+      >
+      <br />
+      <a href="PengecekanMobilHarian.pdf">PDF pengecekan mobil harian</a><br />
+      <a href="inihalamanselanjutnya/inihalaman2.html">ini halaman kedua</a
+      ><br />
+      <a href="inihalamanselanjutnya/inihalaman3.html">ini halaman ketiga</a>
+    </nav>
+    <main>
+      <section id="teks dan heading">
+        <h2 id="Subjudul1">Teks & Heading</h2>
+
+        <p>
+          Ini adalah <strong>teks tebal</strong>, <em>teks miring</em>,
+          <ins>teks bergaris bawah</ins>, dan
+          <mark>teks dengan highlight.</mark>
+        </p>
+        <blockquote>“Ini adalah contoh kutipan dalam HTML.”</blockquote>
+        <pre>
+        Ini adalah teks dalam format preformatted.
+        Teks ini akan mempertahankan spasi dan baris baru.
+      </pre
+        >
+
+        <ul type="disc">
+          <li>Item pertama</li>
+          <li>Item kedua</li>
+          <li>Item ketiga</li>
+        </ul>
+
+        <ol start="3">
+          <li>Pertama</li>
+          <li>Kedua</li>
+          <li>Ketiga</li>
+        </ol>
+      </section>
+      <section id="media">
+        <h2 id="gambardanmedia">
+          <!-- 
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 512 512"
+        width="24"
+        style="background-color: red"
+      >
+        !Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.
+
+        <path
+          d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2c35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"
+        /></svg>-->
+          Gambar & Media
+        </h2>
+        <h3 id="gambar1">Gambar</h3>
+        <img
+          src="assets/gambar/foto_saya.jpeg"
+          alt="Ini gambar seorang programmer sedang membuat website"
+          width="50%"
+        />
+        <h3 id="audio1">Audio</h3>
+        <audio controls loop>
+          <source src="assets/audio/stroll.mp3" />
+          <source src="assets/audio/stroll.ogg" />
+          browser tidak mendukung audio
+        </audio>
+        <h3 id="video1">Video</h3>
+        <video controls loop width="40%">
+          <source src="assets/video/intro.mp4" />
+          <source src="assets/video/intro.ogg" />
+          browser tidak mendukung video
+        </video>
+      </section>
+
+      <section id="table">
+        <h2 id="tabel1">Tabel</h2>
+        <table border="1">
+          <!--<caption>Ini Tabel Data User</caption>-->
+          <!--
+      <tr>
+        <td colspan="3">Profil</td>
+      </tr>
+      -->
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Usia</th>
+              <th>Kota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ani</td>
+              <td>25</td>
+              <td>Jakarta</td>
+            </tr>
+            <tr>
+              <td rowspan="">Budi</td>
+              <td>30</td>
+              <td>Bandung</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="formulir">
+        <h2 id="formulir1">Formulir</h2>
+        <form action="" method="get">
+          <label> Nama :</label>
+          <input type="text" name="nama" placeholder="tulis nama lengkap" />
+          <br /><br />
+          <label>Email :</label>
+          <input type="email" name="email" required /> <br /><br />
+          <label>Password :</label>
+          <input type="password" name="password" /><br /><br />
+          <label>Jenis Kelamin :</label>
+          <input type="radio" value="L" name="jenikelamin" />Laki-Laki
+          <input type="radio" value="P" name="jenikelamin" />Perempuan
+          <br /><br />
+          <label>Hobi :</label>
+          <input type="checkbox" value="membaca" name="hobi" /> Membaca
+          <input type="checkbox" value="olahraga" name="hobi" /> Olahraga
+          <input type="checkbox" value="musik" name="hobi" /> Musik <br /><br />
+          <label>Pilih Kota</label>
+          <select name="kotaasal">
+            <option value="jkt">Jakarta</option>
+            <option value="bdg">Bandung</option>
+            <option value="sby">Surabaya</option>
+          </select>
+          <br /><br />
+          <label>Pesan :</label>
+          <textarea name="pesan"></textarea>
+          <br /><br />
+          <input type="submit" value="Kirim" />
+          <input type="reset" />
+        </form>
+      </section>
+      <section id="iframe">
+        <h2 id="iframe1">Iframe</h2>
+        <iframe src="https://www.wikipedia.com/" frameborder="1" width="100%">
+        </iframe>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d18608.016807328353!2d106.99464848888186!3d-6.202673285903373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698b6f9c618243%3A0x8f90146263c742bf!2sSambal%20Bakar%20Indonesia%2C%20Kali%20Abang!5e0!3m2!1sid!2sid!4v1742370324590!5m2!1sid!2sid"
+          width="600"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/7gkyWdG7FfA?si=_yk2aoyk4dRd5tPl"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        >
+        </iframe>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2025 tutorial html by PNS Belajar Coding</p>
+    </footer>
+  </body>
+</html>

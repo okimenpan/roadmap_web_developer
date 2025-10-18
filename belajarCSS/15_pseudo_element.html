@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pseudo Element</title>
+    <style>
+      #before-after::before {
+        content: "asd";
+        color: red;
+        font-size: 28px;
+      }
+
+      #before-after::after {
+        content: "akhir";
+        color: blue;
+        font-size: 28px;
+      }
+
+      h2::before {
+        content: "▶︎";
+        color: red;
+        margin-right: 10px;
+      }
+
+      h2::after {
+        content: "😂";
+        color: red;
+        margin-left: 10px;
+      }
+
+      #tes-pseudo-element::first-line {
+        color: green;
+      }
+
+      #tes-pseudo-element::first-letter {
+        color: rgb(45, 206, 69);
+        font-size: 28px;
+      }
+
+      #tes-pseudo-element::selection {
+        background-color: orange;
+        color: red;
+        font-size: 28px;
+      }
+
+      input::placeholder {
+        color: red;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-content">
+      <h1>Pseudo Element</h1>
+      <p>
+        Pseudo berarti "palsu" atau "semu". Dalam konteks CSS, Pseudo-element
+        dalam CSS adalah fitur yang memungkinkan kamu untuk men-styling bagian
+        tertentu dari elemen tanpa perlu menambahkan elemen HTML baru.
+      </p>
+
+      <h2>Kenapa Disebut Pseudo Element</h2>
+      <p>
+        Elemen semu, bukan elemen HTML yang nyata, tapi diperlakukan seolah-olah
+        itu elemen tambahan yang bisa diberikan style
+      </p>
+
+      <h2>Pseudo Element ::before dan ::after</h2>
+      <p>
+        Pseudo-element seperti ::before dan ::after digunakan untuk menambahkan
+        konten atau gaya sebelum atau sesudah elemen tertentu tanpa menambah
+        HTML baru. Contohnya kita bisa menambahkan tanda atau dekorasi secara
+        visual. 
+      </p>
+      <p id="before-after">Ini adalah elemen nyata</p>
+
+      <h2>
+        Pseudo Element ::first-line, ::first-letter, ::selection, dan
+        ::placeholder
+      </h2>
+      <p>
+        ::first-line untuk mengatur gaya baris pertama dari teks. <br />
+        ::first-letter untuk mengatur gaya huruf pertama dari elemen teks.<br />
+        ::selection untuk mengatur gaya bagian teks yang dipilih
+        (di-highlight).<br />
+        ::placeholder untuk mengatur gaya placeholder pada input dan
+        textarea.<br />
+      </p>
+
+      <p id="tes-pseudo-element">
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nobis nulla
+        harum sit quibusdam consectetur quos quod nisi quae repellat inventore
+        vitae maxime laudantium amet at vel iure impedit velit, soluta in quasi
+        corrupti? Assumenda eaque et voluptatem ipsam expedita ducimus.
+        Voluptatem dolor voluptas numquam soluta harum velit in inventore rem.
+      </p>
+
+      <input type="text" placeholder="Masukkan teks di sini" />
+    </div>
+  </body>
+</html>
